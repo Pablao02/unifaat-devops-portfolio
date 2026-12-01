@@ -1,0 +1,12 @@
+﻿{
+  "name": "reserva-salas",
+  "version": "1.0.0",
+  "description": "API de reserva de salas - Aula 07 DevOps",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
