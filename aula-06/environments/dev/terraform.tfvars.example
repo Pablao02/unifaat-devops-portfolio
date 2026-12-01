@@ -1,0 +1,12 @@
+aws_region       = "us-east-1"
+project_name     = "TechNova"
+environment      = "dev"
+vpc_cidr         = "10.10.0.0/16"
+ssh_cidr         = "SEU_IP_PUBLICO/32"
+db_name          = "technova"
+db_username      = "technova_admin"
+key_name         = ""
+instance_type    = "t3.micro"
+db_instance_class = "db.t3.micro"
+
+# Informe a senha por TF_VAR_db_password no ambiente, não neste arquivo.
