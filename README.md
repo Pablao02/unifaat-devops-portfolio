@@ -1,4 +1,6 @@
-﻿# TechNova — Portfólio DevOps
+[![CI Aula 08](https://github.com/Pablao02/unifaat-devops-portfolio/actions/workflows/ci-aula08.yml/badge.svg)](https://github.com/Pablao02/unifaat-devops-portfolio/actions/workflows/ci-aula08.yml)
+
+# TechNova — Portfólio DevOps
 
 **Aluno:** Pablo Augusto Ramos Sobral
 **RA:** 6325076

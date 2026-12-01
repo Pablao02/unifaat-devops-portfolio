@@ -1,0 +1,20 @@
+{
+  "name": "technova-api-aula08",
+  "version": "1.0.0",
+  "description": "TechNova API - CI Aula 08",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "lint": "eslint .",
+    "test": "jest --coverage"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "jest": "^29.7.0",
+    "supertest": "^7.1.4"
+  }
+}
