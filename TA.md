@@ -1,18 +1,18 @@
 ﻿# TA.md — Apresentação Final DevOps
 ## Projeto TechNova — UniFAAT 2026.2
 
-**Aluno:** Pablo Augusto Ramos Sobral
-**RA:** 6325076
-**Disciplina:** DevOps
+**Aluno:** Pablo Augusto Ramos Sobral  
+**RA:** 6325076  
+**Disciplina:** DevOps  
 **Professor:** Alexandre Tavares
 
 ---
 
 ## 1. Visão geral
 
-O TechNova é um projeto desenvolvido durante a disciplina de DevOps para aplicar práticas de infraestrutura como código, conteinerização, automação de testes e integração contínua.
+O TechNova é um projeto desenvolvido durante a disciplina de DevOps com o objetivo de aplicar práticas de infraestrutura como código, conteinerização, automação de testes, integração contínua e utilização de inteligência artificial no desenvolvimento e na operação de software.
 
-O portfólio principal reúne atividades das Aulas 01 a 05. A API está organizada em um repositório separado.
+O portfólio principal reúne atividades desenvolvidas ao longo das Aulas 01 a 08. A API está organizada em um repositório independente.
 
 **Repositórios:**
 - Portfólio: https://github.com/Pablao02/unifaat-devops-portfolio
@@ -23,32 +23,36 @@ O portfólio principal reúne atividades das Aulas 01 a 05. A API está organiza
 
 | Tecnologia | Aplicação |
 |---|---|
-| Git e GitHub | Versionamento |
-| Docker | Conteinerização da API |
-| Docker Compose | Organização de serviços |
+| Git e GitHub | Versionamento e colaboração |
+| Node.js e Express | Desenvolvimento da API |
+| Docker | Conteinerização da aplicação |
+| Docker Compose | Organização dos serviços |
 | Terraform | Infraestrutura como código |
-| AWS VPC | Isolamento de rede |
-| Amazon EC2 | Instância da aplicação |
-| Amazon RDS | Banco PostgreSQL |
-| Amazon S3 | Estado remoto Terraform |
-| DynamoDB | Lock do estado Terraform |
+| AWS VPC | Organização e isolamento da rede |
+| Amazon EC2 | Infraestrutura prevista para execução da aplicação |
+| Amazon RDS | Banco de dados PostgreSQL |
+| Amazon S3 | Armazenamento previsto para estado remoto Terraform |
+| DynamoDB | Bloqueio previsto do estado Terraform |
 | GitHub Actions | Automação de testes e publicação |
-| Amazon ECR | Armazenamento de imagens Docker |
-| Kiro | Revisão técnica com IA |
+| Amazon ECR | Armazenamento das imagens Docker |
+| Kiro | Revisão técnica assistida por IA |
 
 ### Infraestrutura AWS
 
-A configuração Terraform da Aula 05 contempla:
-- VPC `10.0.0.0/16`.
-- Sub-rede pública para EC2.
-- Duas sub-redes privadas para RDS.
+A configuração Terraform da Aula 05 define os seguintes recursos:
+
+- VPC com endereço `10.0.0.0/16`.
+- Sub-rede pública para a EC2.
+- Duas sub-redes privadas para o RDS.
 - Internet Gateway e tabela de rotas pública.
 - Security Groups separados para EC2 e RDS.
-- Instância EC2 `t2.micro`.
+- Instância EC2 do tipo `t2.micro`.
 - Banco PostgreSQL 15 no RDS.
 - Backend remoto S3 com criptografia e bloqueio de estado via DynamoDB.
 
-O RDS está configurado como não público. Seu Security Group permite conexões PostgreSQL somente a partir do Security Group da EC2.
+O código também define o RDS como não público, permitindo conexões PostgreSQL somente a partir do Security Group da EC2.
+
+**Situação da infraestrutura:** os arquivos Terraform estão presentes no portfólio. Entretanto, na validação final, o bucket S3 configurado no backend não foi localizado na conta AWS ativa do Learner Lab. Por isso, não foi possível confirmar o estado remoto nem comprovar a disponibilidade atual da EC2 e do RDS.
 
 ## 3. Pipeline CI/CD
 
@@ -57,37 +61,42 @@ A automação foi implementada no repositório `technova-api`, utilizando GitHub
 ### Fluxo implementado
 
 1. Envio de código para a branch `main`.
-2. GitHub Actions inicia o workflow.
-3. Configuração do Node.js.
+2. Inicialização automática do GitHub Actions.
+3. Configuração do ambiente Node.js.
 4. Instalação das dependências com `npm ci`.
 5. Execução dos testes automatizados com `npm test`.
 6. Configuração das credenciais temporárias da AWS.
 7. Login no Amazon ECR.
 8. Construção da imagem Docker.
-9. Publicação da imagem no ECR com a tag do commit e a tag `latest`.
+9. Publicação da imagem no ECR com a identificação do commit e a tag `latest`.
 
 Em eventos de Pull Request, os testes são executados, mas a publicação no ECR não acontece.
 
-### Evidências
+### Evidências da implementação
 
-- Testes automatizados executados com sucesso.
+- Execução bem-sucedida dos testes automatizados.
 - Workflow do GitHub Actions concluído com sucesso.
-- Imagem Docker publicada no Amazon ECR.
-- Tags `latest` e identificador do commit verificadas no ECR.
+- Construção da imagem Docker.
+- Publicação confirmada no Amazon ECR.
+- Tags `latest` e identificador do commit verificadas no repositório ECR.
+- Imagem publicada com aproximadamente 64,86 MB.
 
-**Limitação:** a pipeline chega até a publicação da imagem no ECR. A implantação automática da imagem na EC2, Blue/Green, Canary e rollback ainda não foram implementados.
+**Limitações:** a pipeline está implementada até a publicação da imagem no ECR. A implantação automática da aplicação na EC2, Blue/Green, Canary e rollback ainda não foram implementados.
+
+As credenciais utilizadas no Learner Lab são temporárias e precisam ser renovadas quando expiram. Essa característica também precisa ser considerada na manutenção da automação.
 
 ## 4. Demonstração da pipeline
 
 1. Abrir o repositório `technova-api`.
-2. Mostrar `.github/workflows/ci.yml`.
-3. Explicar instalação, testes e publicação.
-4. Abrir a aba Actions e mostrar uma execução bem-sucedida.
-5. Abrir o Amazon ECR e mostrar a imagem publicada.
+2. Mostrar o arquivo `.github/workflows/ci.yml`.
+3. Explicar a instalação das dependências e a execução dos testes.
+4. Abrir a aba Actions e apresentar uma execução bem-sucedida.
+5. Mostrar a construção e publicação da imagem Docker.
+6. Abrir o Amazon ECR e apresentar as imagens publicadas.
 
-**Explicação:**
+**Explicação da demonstração:**
 
-"A cada atualização enviada para a branch principal, o GitHub Actions executa os testes, constrói a imagem Docker e publica essa imagem no Amazon ECR. Assim, automatizamos a validação e a distribuição do artefato."
+"A cada atualização enviada para a branch principal, o GitHub Actions executa os testes automatizados, constrói a imagem Docker e publica essa imagem no Amazon ECR. Dessa forma, automatizamos a validação do código e a distribuição do artefato, reduzindo etapas manuais e aumentando a confiabilidade do processo."
 
 ## 5. Inteligência artificial aplicada ao DevOps
 
@@ -95,78 +104,89 @@ Foi utilizado o Kiro para realizar uma revisão técnica da infraestrutura Terra
 
 A ferramenta recebeu os arquivos do projeto e um prompt solicitando uma análise de segurança, boas práticas e possíveis problemas de configuração.
 
-### Resultado
+### Resultados
 
 O Kiro identificou 14 pontos de melhoria, organizados por prioridade.
 
-Entre os principais:
+Entre os principais pontos identificados:
+
 - Senha do banco armazenada em texto no arquivo local de variáveis.
 - Acesso SSH liberado para `0.0.0.0/0`.
 - AMI da EC2 fixada por identificador.
 - RDS sem proteção contra exclusão.
 - Ausência de algumas configurações de monitoramento.
 
-A ferramenta também identificou pontos positivos, como o RDS em sub-redes privadas e a restrição de acesso ao banco pelo Security Group da EC2.
+A ferramenta também identificou pontos positivos, como a definição do RDS em sub-redes privadas e a restrição de acesso ao banco pelo Security Group da EC2.
 
 ### Benefícios
 
 - Identificação preventiva de riscos.
 - Apoio à revisão de infraestrutura como código.
 - Sugestões de melhorias de segurança.
-- Maior compreensão das configurações AWS.
+- Maior compreensão das configurações da AWS.
 
-**Limitação:** essa demonstração corresponde a uma análise assistida por IA com Kiro. Não representa um agente Bedrock integrado automaticamente à pipeline.
+**Limitação:** a utilização apresentada corresponde a uma análise assistida por IA com Kiro. Não representa um agente Bedrock integrado automaticamente à pipeline.
 
 ## 6. Aprendizados e evolução
 
 Durante o desenvolvimento foram trabalhados:
+
 - Versionamento com Git e GitHub.
 - Construção e execução de imagens Docker.
 - Organização de aplicações e serviços.
 - Infraestrutura como código com Terraform.
 - Configuração de redes e permissões na AWS.
-- Provisionamento de EC2 e RDS.
+- Configuração de EC2 e RDS por meio de Terraform.
 - Gerenciamento de estado remoto.
 - Testes automatizados.
 - Integração contínua com GitHub Actions.
 - Publicação de imagens no Amazon ECR.
-- Uso de IA para revisão técnica.
+- Utilização de inteligência artificial para revisão técnica.
 
 ### Maior desafio
 
-Um dos maiores desafios foi integrar as ferramentas e serviços, especialmente a configuração das credenciais temporárias da AWS, o acesso ao ECR e a automação da publicação das imagens.
+Um dos maiores desafios foi integrar as ferramentas e os serviços envolvidos, especialmente a configuração das credenciais temporárias da AWS, o acesso ao Amazon ECR e a automação da publicação das imagens.
+
+Durante essa etapa, foi necessário identificar e corrigir problemas de configuração das variáveis do pipeline e do acesso ao registro de imagens.
 
 ### O que faria diferente?
 
-Organizaria desde o início uma estrutura mais modular, com ambientes separados, variáveis bem definidas e validações de segurança automatizadas. Também planejaria antecipadamente a implantação contínua e as estratégias de rollback.
+Organizaria desde o início uma estrutura mais modular, com ambientes separados, variáveis bem definidas e validações de segurança automatizadas.
+
+Também planejaria antecipadamente a implantação contínua na EC2, estratégias de rollback e monitoramento da aplicação.
 
 ## 7. Próximos passos
 
 - Automatizar a atualização da aplicação na EC2.
-- Implementar Blue/Green ou Canary.
+- Implementar estratégias Blue/Green ou Canary.
 - Criar mecanismo de rollback.
 - Integrar análise de segurança ao pipeline.
 - Evoluir a utilização de IA para uma integração automatizada.
-- Ampliar monitoramento e observabilidade.
+- Ampliar o monitoramento e a observabilidade.
+- Validar e restabelecer o backend remoto do Terraform na conta AWS utilizada.
 
 ## 8. Roteiro da demonstração
 
 | Etapa | Demonstração |
 |---|---|
 | 1 | Apresentar o repositório principal |
-| 2 | Mostrar a infraestrutura Terraform |
+| 2 | Mostrar os arquivos de infraestrutura Terraform |
 | 3 | Mostrar Dockerfile e testes da API |
 | 4 | Apresentar execução verde no GitHub Actions |
-| 5 | Mostrar imagem publicada no ECR |
-| 6 | Apresentar relatório de revisão do Kiro |
-| 7 | Explicar aprendizados e próximos passos |
+| 5 | Mostrar as imagens publicadas no Amazon ECR |
+| 6 | Apresentar a revisão técnica realizada com Kiro |
+| 7 | Explicar os aprendizados e próximos passos |
 
-**Plano de contingência:** se a sessão AWS Learner Lab expirar, utilizar capturas de tela e evidências previamente salvas do GitHub Actions e ECR.
+**Plano de contingência:** caso a sessão AWS Learner Lab expire, utilizar capturas de tela e evidências previamente salvas do GitHub Actions e Amazon ECR.
 
 ## 9. Encerramento
 
-O projeto TechNova permitiu colocar em prática conceitos de DevOps, conectando desenvolvimento, infraestrutura, automação e inteligência artificial.
+O projeto TechNova permitiu aplicar conceitos fundamentais de DevOps, conectando desenvolvimento de software, infraestrutura como código, conteinerização, automação e inteligência artificial.
 
-A principal evolução foi sair de uma aplicação executada localmente para um fluxo automatizado de testes, construção de imagens e publicação na AWS.
+Uma das principais evoluções foi transformar uma aplicação executada localmente em um fluxo automatizado de testes, construção de imagens Docker e publicação na AWS.
 
-O projeto demonstrou a importância de segurança, versionamento, automação e melhoria contínua no desenvolvimento de software.
+A implementação demonstrou a importância do versionamento, da automação, da segurança e da melhoria contínua no ciclo de desenvolvimento de software.
+
+O projeto também permitiu identificar limitações técnicas e oportunidades de evolução, especialmente na implantação contínua, no gerenciamento da infraestrutura e na observabilidade.
+
+**Resultado:** pipeline de testes, construção e publicação de imagens Docker no Amazon ECR implementado e validado com sucesso.
